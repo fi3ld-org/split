@@ -2,7 +2,9 @@
 
 A controlled React component for **one to four resizable panes**, with a standalone TypeScript state model. Open the same document twice, scroll each copy independently, then close a neighbor without remounting the surviving editor.
 
-![Split showing an editable manuscript beside a lighthouse illustration and a review checklist, with one divider between columns and another between the two right panes.](https://raw.githubusercontent.com/fi3ld-org/split/main/docs/preview.png)
+[Try resizing the panes in your browser](https://diciminuti.github.io/#split)
+
+[![Split showing an editable manuscript beside a lighthouse illustration and a review checklist, with one divider between columns and another between the two right panes.](https://raw.githubusercontent.com/fi3ld-org/split/main/docs/preview.png)](https://diciminuti.github.io/#split)
 
 <details>
 <summary>Watch the dividers resize the illustration and close the notes pane</summary>
@@ -11,32 +13,17 @@ A controlled React component for **one to four resizable panes**, with a standal
 
 </details>
 
-## Try it locally
-
-Use Node.js 22.14 or newer and pnpm 10.24.0.
+## Install
 
 ```sh
-git clone https://github.com/fi3ld-org/split.git
-cd split
-pnpm install
-pnpm demo
+pnpm add @fi3ld-org/split
 ```
 
-Open the local address printed by Vite. Choose **Grid**, edit the manuscript in one pane and scroll the other copy. Use the four-arrow button to move a pane or swap two views. **Reset layout** keeps your edits. Reloading the page clears them.
-
-The [demo source](https://github.com/fi3ld-org/split/blob/main/demo/main.tsx) shows how to share document content across views, restore keyboard focus after closing a pane and start with [stacked panes on small screens](https://raw.githubusercontent.com/fi3ld-org/split/main/docs/mobile.png).
+With npm, run `npm install @fi3ld-org/split`. Use Node.js 22.14 or newer. The React component requires React 18.2 or 19. The layout helpers in `@fi3ld-org/split/state` work without React.
 
 ## Use it in your app
 
-After installing dependencies in the clone, run `pnpm pack`. In a project next to `split/`, install the archive with either package manager.
-
-```sh
-pnpm add ../split/fi3ld-org-split-0.1.0.tgz
-# or
-npm install ../split/fi3ld-org-split-0.1.0.tgz
-```
-
-The React entry works with React 18.2 or 19. Import the stylesheet once and give the parent a height. The component fills its parent.
+Import the stylesheet once and give the parent a height. The component fills its parent.
 
 ```tsx
 import { useState } from 'react'
@@ -101,6 +88,34 @@ layout = closePane(layout, 'left-top')
 ## When to use it
 
 Choose Split when you want up to four positions with a shared document model and independent views. The state helpers also work on the server. For an arbitrary number of adjacent resizable panels, see [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels). For tabs, floating panels and a dockable IDE layout, see [Dockview](https://dockview.dev/docs/core/overview/).
+
+## Run the demo locally
+
+Use Node.js 22.14 or newer and pnpm 10.24.0.
+
+```sh
+git clone https://github.com/fi3ld-org/split.git
+cd split
+pnpm install
+pnpm demo
+```
+
+Open the local address printed by Vite. Choose **Grid**, edit the manuscript in one pane and scroll the other copy. Use the four-arrow button to move a pane or swap two views. **Reset layout** keeps your edits. Reloading the page clears them.
+
+The [demo source](https://github.com/fi3ld-org/split/blob/main/demo/main.tsx) shows how to share document content across views, restore keyboard focus after closing a pane and start with [stacked panes on small screens](https://raw.githubusercontent.com/fi3ld-org/split/main/docs/mobile.png).
+
+<details>
+<summary>Install a local build in another project</summary>
+
+After installing dependencies in the clone, run `pnpm pack`. In a project next to `split/`, install the archive with either package manager.
+
+```sh
+pnpm add ../split/fi3ld-org-split-0.1.0.tgz
+# or
+npm install ../split/fi3ld-org-split-0.1.0.tgz
+```
+
+</details>
 
 ## Scope and verification
 
