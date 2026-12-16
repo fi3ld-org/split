@@ -1,0 +1,82 @@
+[data-split-root], [data-split-column] {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-split-root] {
+  width: 100%;
+  height: 100%;
+}
+
+[data-split-pane] {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+[data-split-pane][data-closing] {
+  opacity: 0.45;
+}
+
+[data-split-root][data-resizing], [data-split-divider] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[data-split-divider] {
+  position: relative;
+  touch-action: none;
+  cursor: row-resize;
+  color: var(--split-handle, #8590a1);
+}
+
+[data-split-divider="vertical"] {
+  cursor: col-resize;
+}
+
+[data-split-divider]::before, [data-split-divider]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+[data-split-divider]::before {
+  top: -3px;
+  bottom: -3px;
+}
+
+[data-split-divider="vertical"]::before {
+  inset: 0 -3px;
+}
+
+[data-split-divider]::after {
+  width: min(60%, 36px);
+  height: 4px;
+  border-radius: 4px;
+  background: currentColor;
+}
+
+[data-split-divider="vertical"]::after {
+  width: 4px;
+  height: min(60%, 36px);
+}
+
+[data-split-divider]:is(:hover, :focus-visible, [data-dragging]) {
+  color: var(--split-active, #306de0);
+}
+
+[data-split-divider]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  [data-split-divider]::after {
+    background: ButtonText;
+  }
+}

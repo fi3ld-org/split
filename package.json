@@ -1,0 +1,72 @@
+{
+  "name": "@fi3ld-org/split",
+  "version": "0.1.0",
+  "description": "A controlled React split view with stable pane identities and a standalone TypeScript state model.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fi3ld-org/split.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "files": [
+    "dist",
+    "style.css",
+    "style.css.d.ts"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./state": {
+      "types": "./dist/state.d.ts",
+      "import": "./dist/state.js"
+    },
+    "./style.css": {
+      "types": "./style.css.d.ts",
+      "default": "./style.css"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "demo": "vite --host 127.0.0.1",
+    "test": "pnpm build && node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs",
+    "screenshot": "node test/browser.mjs --screenshot",
+    "prepack": "pnpm build",
+    "motion": "node test/motion.mjs"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "gifenc": "1.0.3",
+    "playwright": "1.58.2",
+    "pngjs": "7.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "~7.3.8"
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
