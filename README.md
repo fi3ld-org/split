@@ -1,5 +1,7 @@
 # Split
 
+[![@fi3ld-org/split on npm](https://img.shields.io/npm/v/@fi3ld-org/split)](https://www.npmjs.com/package/@fi3ld-org/split)
+
 A controlled React component for **one to four resizable panes**, with a standalone TypeScript state model. Open the same document twice, scroll each copy independently, then close a neighbor without remounting the surviving editor.
 
 [Try resizing the panes in your browser](https://diciminuti.github.io/#split)
