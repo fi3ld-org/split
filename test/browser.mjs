@@ -155,6 +155,16 @@ async function desktop(page) {
 
 async function mobile(page) {
   await inspect(page)
+  const separators = page.getByRole('separator')
+  assert.equal(await separators.count(), 1)
+  await button(page, 'Grid').tap()
+  await page.getByRole('button', { name: 'Grid', pressed: true }).waitFor()
+  assert.equal(await separators.count(), 3)
+  await inspect(page)
+  await button(page, 'Compare').tap()
+  await page.getByRole('button', { name: 'Compare', pressed: true }).waitFor()
+  assert.equal(await separators.count(), 1)
+
   const rows = page.getByRole('separator', { name: 'Resize left rows' })
   const client = await page.context().newCDPSession(page)
   const touch = (type, x, y) => client.send('Input.dispatchTouchEvent', {
@@ -170,9 +180,6 @@ async function mobile(page) {
   await touch('touchMove', x, y + 70)
   await touch('touchEnd')
   assert.ok(await ratio(rows) > 58)
-  await button(page, 'Grid').tap()
-  assert.equal(await page.getByRole('separator').count(), 3)
-  await inspect(page)
   console.log('✓ Touch drag, native pointer cancellation, phone layouts and axe checks')
 }
 
