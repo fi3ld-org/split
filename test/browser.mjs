@@ -191,7 +191,9 @@ await withDemo(async (browser, url) => {
   const page = await visit({ viewport: { width: 1440, height: 854 } })
   if (process.argv.includes('--screenshot')) {
     await page.screenshot({ path: 'docs/preview.png' })
-    console.log('Saved docs/preview.png')
+    const phone = await visit({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+    await phone.screenshot({ path: 'docs/mobile.png' })
+    console.log('Saved docs/preview.png and docs/mobile.png')
   } else {
     await desktop(page)
     await mobile(await visit({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }))

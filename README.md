@@ -24,7 +24,7 @@ pnpm demo
 
 Open the local address printed by Vite. Choose **Grid**, edit the manuscript in one pane and scroll the other copy. Use the four-arrow button to move a pane or swap two views. **Reset layout** keeps your edits. Reloading the page clears them.
 
-The [demo source](demo/main.tsx) shows how to share document content across views, restore keyboard focus after closing a pane and start with stacked panes on small screens.
+The [demo source](demo/main.tsx) shows how to share document content across views, restore keyboard focus after closing a pane and start with [stacked panes on small screens](docs/mobile.png).
 
 ## Use it in your app
 
@@ -115,7 +115,7 @@ pnpm build                         # ESM and declarations
 pnpm test                          # State transitions and server rendering
 pnpm exec playwright install chromium
 pnpm test:browser                  # Desktop, touch and automated accessibility checks
-pnpm screenshot                    # Refresh docs/preview.png
+pnpm screenshot                    # Refresh the desktop and phone screenshots
 pnpm motion                        # Refresh docs/resize.gif
 ```
 

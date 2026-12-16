@@ -94,19 +94,22 @@ function PaneBar({ pane, state, change }: {
 
 const opening = `The lighthouse looks smaller from the water. By the time I reach the foot of the stairs, it has swallowed half the sky.
 
-At dusk, Mara winds the clock below the lens. Eight brass teeth slide past a line of blue paint. She stops at the ninth and tilts her head, listening.
+A small brass key hangs from a nail beside the door. Mara takes it down and waves me up the spiral staircase.
 
-“That’s the trick,” she says. “You hear the light before you see it.”
+At dusk, she winds the clock below the lens. Eight brass teeth slide past a line of blue paint. She stops at the ninth and tilts her head, listening.
 
-Outside, the tide has folded the path back into the sea. For a moment there is only the turn of the gears. Then the glass fills with gold.
+“Listen,” she says. “You hear the light before you see it.”
+
+She opens a narrow door. We step out onto the balcony and lean against the rail. From here the harbour fits in the palm of my hand.
+
+Below us, the tide has folded the path back into the sea. For a moment there is only the turn of the gears. Then the glass fills with gold.
 
 I count the seconds it takes the beam to find the little boat that brought me here. Four to reach the bow. Another four to lose it again.`
 
 function Manuscript({ text, edit }: { text: string; edit: (text: string) => void }) {
   return (
     <article className="manuscript">
-      <div className="chapter">Chapter 01</div>
-      <h2>The last light<br/><em>at North Point</em></h2>
+      <h2>The last light at North Point</h2>
       <div className="copy" data-copy={text + ' '}>
         <textarea spellCheck={false} aria-label="Edit manuscript" value={text}
           onChange={event => edit(event.target.value)}/>
@@ -117,7 +120,7 @@ function Manuscript({ text, edit }: { text: string; edit: (text: string) => void
 
 const initialNotes = [
   { text: 'Open with the view from the water.', done: true },
-  { text: 'Match the glow of the lantern to the sky.', done: false },
+  { text: 'Check the timing of the beam.', done: false },
   { text: 'Read the final paragraph aloud.', done: false },
 ]
 
@@ -170,7 +173,7 @@ function App() {
     <main ref={root}>
       <header className="toolbar">
         <h1>
-          <svg width="35" height="31" viewBox="0 0 35 31" fill="currentColor" aria-hidden="true">
+          <svg width="23" height="21" viewBox="0 0 35 31" fill="currentColor" aria-hidden="true">
             <rect width="15" height="31" rx="3"/><rect x="19" width="16" height="17" rx="3"/>
             <rect x="19" y="21" width="16" height="10" rx="3"/>
           </svg>
