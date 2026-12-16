@@ -2,12 +2,12 @@
 
 A controlled React component for **one to four resizable panes**, with a standalone TypeScript state model. Open the same document twice, scroll each copy independently, then close a neighbor without remounting the surviving editor.
 
-![Split showing an editable manuscript beside a lighthouse illustration and a review checklist, with one divider between columns and another between the two right panes.](docs/preview.png)
+![Split showing an editable manuscript beside a lighthouse illustration and a review checklist, with one divider between columns and another between the two right panes.](https://raw.githubusercontent.com/fi3ld-org/split/main/docs/preview.png)
 
 <details>
 <summary>Watch the dividers resize the illustration and close the notes pane</summary>
 
-![A drag widens the illustration. A second drag reaches the lower edge and closes the notes. Reset restores the three panes.](docs/resize.gif)
+![A drag widens the illustration. A second drag reaches the lower edge and closes the notes. Reset restores the three panes.](https://raw.githubusercontent.com/fi3ld-org/split/main/docs/resize.gif)
 
 </details>
 
@@ -24,19 +24,16 @@ pnpm demo
 
 Open the local address printed by Vite. Choose **Grid**, edit the manuscript in one pane and scroll the other copy. Use the four-arrow button to move a pane or swap two views. **Reset layout** keeps your edits. Reloading the page clears them.
 
-The [demo source](demo/main.tsx) shows how to share document content across views, restore keyboard focus after closing a pane and start with [stacked panes on small screens](docs/mobile.png).
+The [demo source](https://github.com/fi3ld-org/split/blob/main/demo/main.tsx) shows how to share document content across views, restore keyboard focus after closing a pane and start with [stacked panes on small screens](https://raw.githubusercontent.com/fi3ld-org/split/main/docs/mobile.png).
 
 ## Use it in your app
 
-Build a local package from the clone. This works without an npm release.
+After installing dependencies in the clone, run `pnpm pack`. In a project next to `split/`, install the archive with either package manager.
 
 ```sh
-# In split/
-pnpm pack
-
-# In a React app next to split/
-cd ../my-app
 pnpm add ../split/fi3ld-org-split-0.1.0.tgz
+# or
+npm install ../split/fi3ld-org-split-0.1.0.tgz
 ```
 
 The React entry works with React 18.2 or 19. Import the stylesheet once and give the parent a height. The component fills its parent.
@@ -96,7 +93,7 @@ layout = closePane(layout, 'left-top')
 
 ## Interaction and accessibility
 
-- Drag a divider with a mouse, pen or touch. Widths and heights preview locally. Releasing commits one size change. **Escape**, loss of capture or window blur cancels the drag.
+- Drag a divider with a mouse, pen or touch. Release to commit the last previewed size once. A quick drag without a move event uses the release position. **Escape**, loss of capture or window blur cancels the drag.
 - Tab to a divider. The arrow keys along its axis adjust the ratio by five percentage points. **Home** and **End** select the 10% and 90% limits. Each separator exposes its name, orientation, current value and controlled region.
 - To enable edge closing, add `collapseOnDrag` to `<Split>`. Release below 8% or above 92% to close a column or one stacked pane. The pure equivalent is `resizeSplit(state, axis, rawRatio, { collapse: true })`. Supply a close button for keyboard users, as the demo does.
 - Pass `label`, `getPaneLabel(pane)` and `getDividerLabel(axis)` to customize the accessible names. Use `className` to set `--split-gap`, `--split-handle` and `--split-active` on the root.
@@ -119,6 +116,6 @@ pnpm screenshot                    # Refresh the desktop and phone screenshots
 pnpm motion                        # Refresh docs/resize.gif
 ```
 
-The [state tests](test/state.test.mjs) exercise all 15 nonempty slot combinations, duplicate IDs, malformed snapshots and collapse boundaries. The [Chromium tests](test/browser.mjs) cover drag cancellation, keyboard limits, retained DOM identity, independent scrolling, touch and axe checks. Automated checks cover part of accessibility testing.
+The [state tests](https://github.com/fi3ld-org/split/blob/main/test/state.test.mjs) exercise all 15 nonempty slot combinations, duplicate IDs, malformed snapshots and collapse boundaries. The [Chromium tests](https://github.com/fi3ld-org/split/blob/main/test/browser.mjs) cover drag cancellation, keyboard limits, retained DOM identity, independent scrolling, touch and axe checks. Automated checks cover part of accessibility testing.
 
-Adapted from FI3LD’s split view. [MIT license](LICENSE).
+Adapted from FI3LD’s split view. [MIT license](https://github.com/fi3ld-org/split/blob/main/LICENSE).

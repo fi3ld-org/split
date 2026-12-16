@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import AxeBuilder from '@axe-core/playwright'
+import { framedResize } from './framed-resize.mjs'
 import { withDemo } from './server.mjs'
 
 const pane = (page, slot) => page.locator(`[data-split-pane="${slot}"]`)
@@ -203,6 +204,7 @@ await withDemo(async (browser, url) => {
     console.log('Saved docs/preview.png and docs/mobile.png')
   } else {
     await desktop(page)
+    await framedResize(await visit({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: 2 }), url)
     await mobile(await visit({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }))
   }
   assert.deepEqual(errors, [])

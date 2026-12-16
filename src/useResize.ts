@@ -8,7 +8,7 @@ interface Drag {
   origin: number
   span: number
   start: SplitState
-  moved: boolean
+  previewRatio: number | null
 }
 
 type Pointer = PointerEvent<HTMLDivElement>
@@ -22,12 +22,10 @@ function current(drag: Drag, state: SplitState) {
     && SLOTS.every(slot => drag.start.slots[slot] === state.slots[slot])
 }
 
-function sample(event: Pointer, drag: Drag): number {
+function sample(event: Pointer, drag: Drag): number | null {
   const delta = coordinate(event, drag.axis) - drag.origin
-  const ratio = drag.start.ratios[drag.axis]
-  if (!drag.moved && Math.abs(delta) < 6) return ratio
-  drag.moved = true
-  return ratio + delta / drag.span
+  if (drag.previewRatio === null && Math.abs(delta) < 6) return null
+  return drag.start.ratios[drag.axis] + delta / drag.span
 }
 
 function keyRatio(key: string, vertical: boolean, ratio: number) {
@@ -101,7 +99,7 @@ export function useResize(
         node.focus({ preventScroll: true })
         node.setPointerCapture(event.pointerId)
         drag.current = {
-          axis, node, span, start: state, moved: false,
+          axis, node, span, start: state, previewRatio: null,
           origin: coordinate(event, axis), pointerId: event.pointerId,
         }
         setPreview({ axis, ratio })
@@ -109,14 +107,19 @@ export function useResize(
       onPointerMove(event) {
         const session = drag.current
         if (!session || !owns(event)) return
-        setPreview({ axis, ratio: sample(event, session) })
+        const raw = sample(event, session)
+        if (raw === null || raw === session.previewRatio) return
+        session.previewRatio = raw
+        setPreview({ axis, ratio: raw })
       },
       onPointerUp(event) {
         const session = drag.current
         if (!session || !owns(event)) return
-        const raw = sample(event, session)
+        // Commit the last tracked position even if React hasn't painted it yet.
+        // Only sample pointerup when no move crossed the drag threshold.
+        const raw = session.previewRatio ?? sample(event, session)
         release()
-        if (!session.moved || !current(session, state)) return
+        if (raw === null || !current(session, state)) return
         const next = resizeSplit(state, axis, raw, { collapse })
         if (next !== state) onChange(next)
       },
